@@ -51,7 +51,16 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #9eabb8;padding
 <div><label>السن</label><input id="patientAge" placeholder="السن"></div></div>
 <label>ملاحظات المريض</label><textarea id="patientNotes" placeholder="اكتب الملاحظات"></textarea>
 <label style="font-weight:normal"><input id="showNotes" type="checkbox" style="width:auto"> إظهار الملاحظات أسفل الاسم في الطباعة</label>
-<h3>التحاليل المطلوبة</h3><div id="patientTests"></div>
+<h3>التحاليل المطلوبة</h3>
+
+<input
+    id="testSearch"
+    type="text"
+    placeholder="ابحث عن التحليل..."
+    oninput="filterPatientTests()"
+>
+
+<div id="patientTests"></div>
 <button onclick="addPatient()">إضافة المريض إلى الكشف</button></section>
 
 <section id="patientsListSection" class="card no-print"><h2>المرضى المسجلون</h2><div id="patientsList" class="hint">لا يوجد مرضى حتى الآن.</div>
@@ -74,7 +83,24 @@ function loadLab(){let x=JSON.parse(localStorage.getItem("labInfo")||"{}");labNa
 function addTest(){let name=testName.value.trim(),price=Number(testPrice.value);if(!name||testPrice.value===""||price<0){alert("اكتب اسم التحليل وسعرًا صحيحًا");return}tests.push({name,price});saveData();testName.value="";testPrice.value="";renderTests()}
 function renderTests(){testsList.innerHTML="";patientTests.innerHTML="";tests.forEach((t,i)=>{let p=document.createElement("p");p.textContent=t.name+" — "+t.price+" جنيه ";let b=document.createElement("button");b.textContent="حذف";b.className="danger";b.onclick=()=>{tests.splice(i,1);saveData();renderTests()};p.appendChild(b);testsList.appendChild(p);
 let label=document.createElement("label");label.className="option";let c=document.createElement("input");c.type="checkbox";c.value=i;label.append(c,document.createTextNode(t.name+" ("+t.price+" جنيه)"));patientTests.appendChild(label)});if(!tests.length)patientTests.textContent="أضف التحاليل أولاً"}
-function addPatient(){let name=patientName.value.trim(),gender=patientGender.value,age=patientAge.value.trim(),notes=patientNotes.value.trim(),show=showNotes.checked,chosen=[...document.querySelectorAll("#patientTests input:checked")];
+
+function filterPatientTests() {
+
+    let search = document.getElementById("testSearch").value.toLowerCase();
+
+    let options = document.querySelectorAll("#patientTests .option");
+
+    options.forEach(option => {
+
+        let name = option.textContent.toLowerCase();
+
+        option.hidden = !name.includes(search);
+
+    });
+
+    }
+    
+    function addPatient(){let name=patientName.value.trim(),gender=patientGender.value,age=patientAge.value.trim(),notes=patientNotes.value.trim(),show=showNotes.checked,chosen=[...document.querySelectorAll("#patientTests input:checked")];
 if(!name||!gender||!age){alert("أدخل اسم المريض والنوع والسن");return}if(!chosen.length){alert("اختر تحليلًا واحدًا على الأقل");return}
 let selected=chosen.map(c=>{let t=tests[Number(c.value)];return{name:t.name,price:t.price}});
 patients.push({name,gender,age,notes,showNotes:show,tests:selected});saveData();patientName.value="";patientGender.value="";patientAge.value="";patientNotes.value="";showNotes.checked=false;renderPatients();updatePrint();document.querySelectorAll("#patientTests input").forEach(c=>c.checked=false)}
