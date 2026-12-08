@@ -1,4 +1,4 @@
-const CACHE_NAME = "lab-transfer-v1";
+const CACHE_NAME = "lab-transfer-v2";
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
