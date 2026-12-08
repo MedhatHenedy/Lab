@@ -331,7 +331,38 @@ function renderTests() {
 
     filterPatientTests();
 }
+// البحث عن التحاليل عند إضافة المريض
+function filterPatientTests() {
+    const searchText = $("testSearch").value.trim().toLowerCase();
+    const patientTestsElement = $("patientTests");
 
+    patientTestsElement.innerHTML = "";
+
+    const filteredTests = tests
+        .map((test, index) => ({ ...test, originalIndex: index }))
+        .filter(test => test.name.toLowerCase().includes(searchText));
+
+    if (filteredTests.length === 0) {
+        patientTestsElement.textContent = "لا توجد تحاليل مطابقة";
+        return;
+    }
+
+    filteredTests.forEach(test => {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = test.originalIndex;
+
+        label.append(
+            checkbox,
+            document.createTextNode(test.name + " (" + test.price + " جنيه)")
+        );
+
+        patientTestsElement.appendChild(label);
+    });
+    }
 
 // إضافة مريض إلى الكشف
 function addPatient() {
