@@ -9,199 +9,451 @@
 <title>برنامج تحويل التحاليل الطبية</title>
 
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;font-family:Tahoma,Arial;background:#f3f6fa;color:#243247}
-.container{max-width:1100px;margin:auto}h1{text-align:center;color:#145b75}.subtitle{text-align:center;color:#687789}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Tahoma,Arial;background:#f3f6fa;color:#243247}
+.container{max-width:1100px;margin:auto}
+h1{text-align:center;color:#145b75}
+.subtitle{text-align:center;color:#687789}
 .card{background:white;padding:18px;margin:16px 0;border-radius:12px;box-shadow:0 2px 9px #14283d12}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-label{display:block;margin:6px 0;font-weight:bold}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5df;border-radius:7px;font:inherit}textarea{min-height:65px}
-button{border:0;border-radius:7px;padding:10px 15px;margin-top:10px;cursor:pointer;font:inherit;background:#176b87;color:white}.danger{background:#b93838}.success{background:#238052}.hint{color:#687789;font-size:13px}
-.option{display:inline-flex;align-items:center;gap:7px;border:1px solid #d9e1e8;padding:8px;border-radius:7px;margin:5px}.option input{width:auto}
-.patient{border:1px solid #dbe3ea;padding:12px;border-radius:8px;margin-top:9px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse}th,td{border:1px solid #9eabb8;padding:8px;text-align:center}th{background:#eaf1f5}.table-wrap{overflow-x:auto}
-#printHeader{text-align:center;margin-bottom:14px}.notes{display:block;font-size:12px;margin-top:4px;white-space:pre-wrap}.total{font-size:20px;font-weight:bold;text-align:left;margin-top:15px}
-@media print{body{padding:0;background:white}body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;top:0;right:0;width:100%;padding:5mm}.no-print{display:none!important}th,td{font-size:12px;padding:6px}}
+label{display:block;margin:6px 0;font-weight:bold}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5df;border-radius:7px;font:inherit}
+textarea{min-height:65px}
+button{border:0;border-radius:7px;padding:10px 15px;margin-top:10px;cursor:pointer;font:inherit;background:#176b87;color:white}
+button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #8bc4d5;outline-offset:2px}
+.danger{background:#b93838}
+.success{background:#238052}
+.hint{color:#687789;font-size:13px}
+.option{display:inline-flex;align-items:center;gap:7px;border:1px solid #d9e1e8;padding:8px;border-radius:7px;margin:5px}
+.option input{width:auto}
+.patient{border:1px solid #dbe3ea;padding:12px;border-radius:8px;margin-top:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.main-menu{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.main-menu button{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #9eabb8;padding:8px;text-align:center}
+th{background:#eaf1f5}
+.table-wrap{overflow-x:auto}
+#printHeader{text-align:center;margin-bottom:14px}
+.notes{display:block;font-size:12px;margin-top:4px;white-space:pre-wrap}
+.total{font-size:20px;font-weight:bold;text-align:left;margin-top:15px}
+[hidden]{display:none!important}
+@media print{
+ body{padding:0;background:white}
+ body *{visibility:hidden}
+ #printArea,#printArea *{visibility:visible}
+ #printArea{position:absolute;top:0;right:0;width:100%;padding:5mm}
+ .no-print{display:none!important}
+ th,td{font-size:12px;padding:6px}
+}
 </style>
 </head>
 <body>
 <main class="container">
-<h1>برنامج تحويل التحاليل الطبية</h1><p class="subtitle">تسجيل المرضى وتجهيز كشف التحويل للطباعة</p>
-<nav class="main-menu">
-    <button onclick="showSection('lab')">بيانات المعمل</button>
+<h1>برنامج تحويل التحاليل الطبية</h1>
+<p class="subtitle">تسجيل المرضى وتجهيز كشف التحويل للطباعة</p>
 
-    <button onclick="showSection('tests')">إدارة التحاليل</button>
-
-    <button onclick="showSection('patients')">تسجيل المرضى</button>
-
-    <button onclick="showSection('report')">كشف التحويل</button>
+<nav class="main-menu no-print">
+    <button type="button" onclick="showSection('lab')">بيانات المعمل</button>
+    <button type="button" onclick="showSection('tests')">إدارة التحاليل</button>
+    <button type="button" onclick="showSection('patients')">تسجيل المرضى</button>
+    <button type="button" onclick="showSection('report')">كشف التحويل</button>
 </nav>
+
 <section id="lab" class="card no-print">
-<h2>1- بيانات المعمل</h2><div class="grid">
-<div><label>اسم المعمل</label><input id="labName" placeholder="اسم المعمل"></div>
-<div><label>كود المعمل</label><input id="labCode" placeholder="كود المعمل"></div>
-<div><label>رقم التليفون</label><input id="labPhone" placeholder="رقم التليفون"></div></div>
-<button onclick="saveLab()">حفظ بيانات المعمل</button></section>
-  
-<section id="tests" class="card no-print"><h2>2- قائمة التحاليل والأسعار</h2><div class="grid">
-<div><label>اسم التحليل</label><input id="testName" placeholder="مثال CBC"></div>
-<div><label>السعر</label><input id="testPrice" type="number" min="0" placeholder="السعر"></div></div>
-<button type="button" onclick="addTest()">إضافة التحليل</button><div id="testsList"></div></section>
+<h2>1- بيانات المعمل</h2>
+<div class="grid">
+    <div><label for="labName">اسم المعمل</label><input id="labName" placeholder="اسم المعمل"></div>
+    <div><label for="labCode">كود المعمل</label><input id="labCode" placeholder="كود المعمل"></div>
+    <div><label for="labPhone">رقم التليفون</label><input id="labPhone" placeholder="رقم التليفون"></div>
+</div>
+<button type="button" onclick="saveLab()">حفظ بيانات المعمل</button>
+</section>
 
-<section id="patients" class="card no-print"><h2>3- تسجيل مريض</h2><div class="grid">
-<div><label>اسم المريض</label><input id="patientName"></div>
-<div><label>النوع</label><select id="patientGender"><option value="">اختر النوع</option><option>ذكر</option><option>أنثى</option></select></div>
-<div><label>السن</label><input id="patientAge" placeholder="السن"></div></div>
-<label>ملاحظات المريض</label><textarea id="patientNotes" placeholder="اكتب الملاحظات"></textarea>
-<label style="font-weight:normal"><input id="showNotes" type="checkbox" style="width:auto"> إظهار الملاحظات أسفل الاسم في الطباعة</label>
+<section id="tests" class="card no-print">
+<h2>2- قائمة التحاليل والأسعار</h2>
+<div class="grid">
+    <div><label for="testName">اسم التحليل</label><input id="testName" placeholder="مثال CBC"></div>
+    <div><label for="testPrice">السعر</label><input id="testPrice" type="number" min="0" step="0.01" placeholder="السعر"></div>
+</div>
+<button type="button" onclick="addTest()">إضافة التحليل</button>
+<div id="testsList"></div>
+</section>
+
+<section id="patients" class="card no-print">
+<h2>3- تسجيل مريض</h2>
+<div class="grid">
+    <div><label for="patientName">اسم المريض</label><input id="patientName"></div>
+    <div><label for="patientGender">النوع</label>
+        <select id="patientGender">
+            <option value="">اختر النوع</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+        </select>
+    </div>
+    <div><label for="patientAge">السن</label><input id="patientAge" placeholder="السن"></div>
+</div>
+<label for="patientNotes">ملاحظات المريض</label>
+<textarea id="patientNotes" placeholder="اكتب الملاحظات"></textarea>
+<label style="font-weight:normal">
+    <input id="showNotes" type="checkbox" style="width:auto">
+    إظهار الملاحظات أسفل الاسم في الطباعة
+</label>
 <h3>التحاليل المطلوبة</h3>
-
-<input
-    id="testSearch"
-    type="text"
-    placeholder="ابحث عن التحليل..."
-    oninput="filterPatientTests()"
->
-
+<input id="testSearch" type="text" placeholder="ابحث عن التحليل..." oninput="filterPatientTests()">
 <div id="patientTests"></div>
-<button onclick="addPatient()">إضافة المريض إلى الكشف</button></section>
+<button type="button" onclick="addPatient()">إضافة المريض إلى الكشف</button>
+</section>
 
-<section id="patientsListSection" class="card no-print"><h2>المرضى المسجلون</h2><div id="patientsList" class="hint">لا يوجد مرضى حتى الآن.</div>
-<div class="actions"><button class="success" onclick="updatePrint()">تحديث المعاينة</button><button class="danger" onclick="clearPatients()">مسح كل المرضى</button></div></section>
+<section id="patientsListSection" class="card no-print">
+<h2>المرضى المسجلون</h2>
+<div id="patientsList" class="hint">لا يوجد مرضى حتى الآن.</div>
+<div class="actions">
+    <button type="button" class="success" onclick="updatePrint()">تحديث المعاينة</button>
+    <button type="button" class="danger" onclick="clearPatients()">مسح كل المرضى</button>
+</div>
+</section>
 
-<section class="card" id="printArea"><div id="printHeader"><h2 id="printedLabName">اسم المعمل</h2>
-<div id="printedLabCode">كود المعمل: —</div><div id="printedLabPhone">التليفون: —</div></div>
-<h3 style="text-align:center">كشف تحويل تحاليل</h3><div class="table-wrap"><table><thead><tr>
-<th style="width:5%">الفهرس</th><th style="width:25%">اسم المريض</th><th style="width:12%">النوع والسن</th><th style="width:43%">التحاليل المطلوبة</th><th style="width:15%">الحساب</th>
-</tr></thead><tbody id="printPatients"><tr><td colspan="5">لا يوجد مرضى</td></tr></tbody></table></div>
+<section class="card" id="printArea">
+<div id="printHeader">
+    <h2 id="printedLabName">اسم المعمل</h2>
+    <div id="printedLabCode">كود المعمل: —</div>
+    <div id="printedLabPhone">التليفون: —</div>
+</div>
+<h3 style="text-align:center">كشف تحويل تحاليل</h3>
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th style="width:5%">الفهرس</th>
+            <th style="width:25%">اسم المريض</th>
+            <th style="width:12%">النوع والسن</th>
+            <th style="width:43%">التحاليل المطلوبة</th>
+            <th style="width:15%">الحساب</th>
+        </tr>
+    </thead>
+    <tbody id="printPatients">
+        <tr><td colspan="5">لا يوجد مرضى</td></tr>
+    </tbody>
+</table>
+</div>
 <p class="total" id="grandTotal">إجمالي الحساب: 0 جنيه</p>
-<div class="no-print"><button class="success" onclick="window.print()">طباعة الكشف / حفظ PDF</button></div></section>
+<div class="no-print">
+    <button type="button" class="success" onclick="window.print()">طباعة الكشف / حفظ PDF</button>
+</div>
+</section>
 </main>
+
 <script>
-let tests=JSON.parse(localStorage.getItem("labTests")||"[]");
-let patients=JSON.parse(localStorage.getItem("labPatients")||"[]");
-function saveData(){localStorage.setItem("labTests",JSON.stringify(tests));localStorage.setItem("labPatients",JSON.stringify(patients))}
-function saveLab(){let lab={name:labName.value,code:labCode.value,phone:labPhone.value};localStorage.setItem("labInfo",JSON.stringify(lab));updatePrint();alert("تم حفظ بيانات المعمل")}
-function loadLab(){let x=JSON.parse(localStorage.getItem("labInfo")||"{}");labName.value=x.name||"";labCode.value=x.code||"";labPhone.value=x.phone||""}
+"use strict";
 
-function addTest(){
-    let name=testName.value.trim();
-    let price=Number(testPrice.value);
+// عناصر الصفحة
+const $ = id => document.getElementById(id);
 
-    if(!name || testPrice.value==="" || price<0){
+// تحميل البيانات المحفوظة
+let tests = JSON.parse(localStorage.getItem("labTests") || "[]");
+let patients = JSON.parse(localStorage.getItem("labPatients") || "[]");
+
+// حفظ بيانات البرنامج
+function saveData() {
+    localStorage.setItem("labTests", JSON.stringify(tests));
+    localStorage.setItem("labPatients", JSON.stringify(patients));
+}
+
+// بيانات المعمل
+function saveLab() {
+    const lab = {
+        name: $("labName").value.trim(),
+        code: $("labCode").value.trim(),
+        phone: $("labPhone").value.trim()
+    };
+
+    localStorage.setItem("labInfo", JSON.stringify(lab));
+    updatePrint();
+    alert("تم حفظ بيانات المعمل");
+}
+
+function loadLab() {
+    const lab = JSON.parse(localStorage.getItem("labInfo") || "{}");
+    $("labName").value = lab.name || "";
+    $("labCode").value = lab.code || "";
+    $("labPhone").value = lab.phone || "";
+}
+
+// إضافة تحليل جديد
+function addTest() {
+    const name = $("testName").value.trim();
+    const priceText = $("testPrice").value;
+    const price = Number(priceText);
+
+    if (!name || priceText === "" || !Number.isFinite(price) || price < 0) {
         alert("اكتب اسم التحليل وسعرًا صحيحًا");
         return;
     }
 
-    tests.push({name,price});
+    tests.push({ name, price });
     saveData();
 
-    testName.value="";
-    testPrice.value="";
+    $("testName").value = "";
+    $("testPrice").value = "";
 
     renderTests();
-
-    alert("تم تنفيذ الإضافة وتحديث القائمة");
 }
-    function renderTests() 
-    let testsListElement = document.getElementById("testsList");
-    let patientTestsElement = document.getElementById("patientTests");
+
+// عرض التحاليل في إدارة التحاليل وتسجيل المرضى
+function renderTests() {
+    const testsListElement = $("testsList");
+    const patientTestsElement = $("patientTests");
 
     testsListElement.innerHTML = "";
     patientTestsElement.innerHTML = "";
 
-    tests.forEach((t, i) => {
-        let p = document.createElement("p");
-        p.textContent = t.name + " — " + t.price + " جنيه ";
+    tests.forEach((test, index) => {
+        const item = document.createElement("p");
+        item.textContent = test.name + " — " + test.price + " جنيه ";
 
-        let b = document.createElement("button");
-        b.type = "button";
-        b.textContent = "حذف";
-        b.className = "danger";
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "حذف";
+        deleteButton.className = "danger";
 
-        b.onclick = () => {
-            tests.splice(i, 1);
+        deleteButton.onclick = () => {
+            if (!confirm("هل تريد حذف هذا التحليل؟")) return;
+            tests.splice(index, 1);
             saveData();
             renderTests();
         };
 
-        p.appendChild(b);
-        testsListElement.appendChild(p);
+        item.appendChild(deleteButton);
+        testsListElement.appendChild(item);
 
-        let label = document.createElement("label");
+        const label = document.createElement("label");
         label.className = "option";
 
-        let c = document.createElement("input");
-        c.type = "checkbox";
-        c.value = i;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = index;
 
-        label.append(c, document.createTextNode(t.name + " (" + t.price + " جنيه)"));
+        label.append(
+            checkbox,
+            document.createTextNode(test.name + " (" + test.price + " جنيه)")
+        );
+
         patientTestsElement.appendChild(label);
     });
 
-    if (!tests.length) {
+    if (tests.length === 0) {
         patientTestsElement.textContent = "أضف التحاليل أولاً";
     }
-    }
-function filterPatientTests() {
-    let search = document.getElementById("testSearch").value.trim().toLowerCase();
 
-    let options = document.querySelectorAll("#patientTests label.option");
+    filterPatientTests();
+}
+
+// البحث في التحاليل
+function filterPatientTests() {
+    const search = $("testSearch").value.trim().toLowerCase();
+    const options = document.querySelectorAll("#patientTests label.option");
 
     options.forEach(option => {
-        let name = option.textContent.toLowerCase();
-
-        if (name.includes(search)) {
-            option.style.display = "inline-flex";
-        } else {
-            option.style.display = "none";
-        }
+        const name = option.textContent.toLowerCase();
+        option.style.display = name.includes(search) ? "inline-flex" : "none";
     });
+}
+
+// إضافة مريض إلى الكشف
+function addPatient() {
+    const name = $("patientName").value.trim();
+    const gender = $("patientGender").value;
+    const age = $("patientAge").value.trim();
+    const notes = $("patientNotes").value.trim();
+    const show = $("showNotes").checked;
+
+    const chosen = [...document.querySelectorAll("#patientTests input:checked")];
+
+    if (!name || !gender || !age) {
+        alert("أدخل اسم المريض والنوع والسن");
+        return;
     }
-    
-    function addPatient(){let name=patientName.value.trim(),gender=patientGender.value,age=patientAge.value.trim(),notes=patientNotes.value.trim(),show=showNotes.checked,chosen=[...document.querySelectorAll("#patientTests input:checked")];
-if(!name||!gender||!age){alert("أدخل اسم المريض والنوع والسن");return}if(!chosen.length){alert("اختر تحليلًا واحدًا على الأقل");return}
-let selected=chosen.map(c=>{let t=tests[Number(c.value)];return{name:t.name,price:t.price}});
-patients.push({name,gender,age,notes,showNotes:show,tests:selected});saveData();patientName.value="";patientGender.value="";patientAge.value="";patientNotes.value="";showNotes.checked=false;renderPatients();updatePrint();document.querySelectorAll("#patientTests input").forEach(c=>c.checked=false)}
-function renderPatients(){patientsList.innerHTML="";if(!patients.length){patientsList.textContent="لا يوجد مرضى حتى الآن";return}patients.forEach((p,i)=>{let d=document.createElement("div");d.className="patient";let t=p.tests.map(x=>x.name).join("، "),sum=p.tests.reduce((a,x)=>a+x.price,0);let info=document.createElement("div");info.textContent=(i+1)+"- "+p.name+" | "+p.gender+" | "+p.age+" سنة | "+t+" | "+sum+" جنيه";let b=document.createElement("button");b.textContent="حذف المريض";b.className="danger";b.onclick=()=>{patients.splice(i,1);saveData();renderPatients();updatePrint()};d.append(info,b);patientsList.append(d)})}
-function clearPatients(){if(!confirm("مسح جميع المرضى؟"))return;patients=[];saveData();renderPatients();updatePrint()}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
-function updatePrint(){let lab=JSON.parse(localStorage.getItem("labInfo")||"{}");printedLabName.textContent=lab.name||"اسم المعمل";printedLabCode.textContent="كود المعمل: "+(lab.code||"—");printedLabPhone.textContent="التليفون: "+(lab.phone||"—");printPatients.innerHTML="";let all=0;
-if(!patients.length)printPatients.innerHTML='<tr><td colspan="5">لا يوجد مرضى في الكشف</td></tr>';
-patients.forEach((p,i)=>{let sum=p.tests.reduce((a,t)=>a+t.price,0);all+=sum;let names=p.tests.map(t=>t.name+" ("+t.price+")").join("، ");let note=p.showNotes&&p.notes?'<span class="notes">ملاحظات: '+safe(p.notes)+'</span>':"";
-let tr=document.createElement("tr");tr.innerHTML="<td>"+(i+1)+"</td><td style='text-align:right'>"+safe(p.name)+note+"</td><td>"+safe(p.gender)+" / "+safe(p.age)+"</td><td>"+safe(names)+"</td><td>"+sum.toFixed(2)+"</td>";printPatients.append(tr)});
-grandTotal.textContent="إجمالي الحساب: "+all.toFixed(2)+" جنيه"}
-3();renderTests();renderPatients();updatePrint();
 
+    if (chosen.length === 0) {
+        alert("اختر تحليلًا واحدًا على الأقل");
+        return;
+    }
+
+    const selected = chosen.map(checkbox => {
+        const test = tests[Number(checkbox.value)];
+        return { name: test.name, price: test.price };
+    });
+
+    patients.push({
+        name,
+        gender,
+        age,
+        notes,
+        showNotes: show,
+        tests: selected
+    });
+
+    saveData();
+
+    $("patientName").value = "";
+    $("patientGender").value = "";
+    $("patientAge").value = "";
+    $("patientNotes").value = "";
+    $("showNotes").checked = false;
+
+    document.querySelectorAll("#patientTests input").forEach(checkbox => {
+        checkbox.checked = false;
+    });
+
+    renderPatients();
+    updatePrint();
+    alert("تم تسجيل المريض بنجاح");
+}
+
+// عرض المرضى المسجلين
+function renderPatients() {
+    const list = $("patientsList");
+    list.innerHTML = "";
+
+    if (patients.length === 0) {
+        list.textContent = "لا يوجد مرضى حتى الآن";
+        return;
+    }
+
+    patients.forEach((patient, index) => {
+        const card = document.createElement("div");
+        card.className = "patient";
+
+        const testNames = patient.tests.map(test => test.name).join("، ");
+        const total = patient.tests.reduce((sum, test) => sum + test.price, 0);
+
+        const info = document.createElement("div");
+        info.textContent =
+            (index + 1) + "- " + patient.name +
+            " | " + patient.gender +
+            " | " + patient.age + " سنة" +
+            " | " + testNames +
+            " | " + total + " جنيه";
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "حذف المريض";
+        deleteButton.className = "danger";
+
+        deleteButton.onclick = () => {
+            if (!confirm("هل تريد حذف هذا المريض؟")) return;
+            patients.splice(index, 1);
+            saveData();
+            renderPatients();
+            updatePrint();
+        };
+
+        card.append(info, deleteButton);
+        list.appendChild(card);
+    });
+}
+
+// مسح كل المرضى
+function clearPatients() {
+    if (!confirm("مسح جميع المرضى؟")) return;
+
+    patients = [];
+    saveData();
+    renderPatients();
+    updatePrint();
+}
+
+// حماية النصوص التي تدخل في HTML
+function safe(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[character]));
+}
+
+// تحديث كشف الطباعة
+function updatePrint() {
+    const lab = JSON.parse(localStorage.getItem("labInfo") || "{}");
+
+    $("printedLabName").textContent = lab.name || "اسم المعمل";
+    $("printedLabCode").textContent = "كود المعمل: " + (lab.code || "—");
+    $("printedLabPhone").textContent = "التليفون: " + (lab.phone || "—");
+
+    const tbody = $("printPatients");
+    tbody.innerHTML = "";
+
+    let grandTotal = 0;
+
+    if (patients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">لا يوجد مرضى في الكشف</td></tr>';
+    }
+
+    patients.forEach((patient, index) => {
+        const total = patient.tests.reduce((sum, test) => sum + test.price, 0);
+        grandTotal += total;
+
+        const testNames = patient.tests
+            .map(test => test.name + " (" + test.price + ")")
+            .join("، ");
+
+        const notes = patient.showNotes && patient.notes
+            ? '<span class="notes">ملاحظات: ' + safe(patient.notes) + "</span>"
+            : "";
+
+        const row = document.createElement("tr");
+        row.innerHTML =
+            "<td>" + (index + 1) + "</td>" +
+            "<td style='text-align:right'>" + safe(patient.name) + notes + "</td>" +
+            "<td>" + safe(patient.gender) + " / " + safe(patient.age) + "</td>" +
+            "<td>" + safe(testNames) + "</td>" +
+            "<td>" + total.toFixed(2) + "</td>";
+
+        tbody.appendChild(row);
+    });
+
+    $("grandTotal").textContent = "إجمالي الحساب: " + grandTotal.toFixed(2) + " جنيه";
+}
+
+// التنقل بين الأقسام
 function showSection(sectionName) {
-
-    document.getElementById("lab").hidden = true;
-    document.getElementById("tests").hidden = true;
-    document.getElementById("patients").hidden = true;
-    document.getElementById("patientsListSection").hidden = true;
-    document.getElementById("printArea").hidden = true;
+    $("lab").hidden = true;
+    $("tests").hidden = true;
+    $("patients").hidden = true;
+    $("patientsListSection").hidden = true;
+    $("printArea").hidden = true;
 
     if (sectionName === "lab") {
-        document.getElementById("lab").hidden = false;
-    }
-
-    if (sectionName === "tests") {
-        document.getElementById("tests").hidden = false;
-    }
-
-    if (sectionName === "patients") {
-        document.getElementById("patients").hidden = false;
-        document.getElementById("patientsListSection").hidden = false;
-    }
-
-    if (sectionName === "report") {
-        document.getElementById("printArea").hidden = false;
+        $("lab").hidden = false;
+    } else if (sectionName === "tests") {
+        $("tests").hidden = false;
+    } else if (sectionName === "patients") {
+        $("patients").hidden = false;
+        $("patientsListSection").hidden = false;
+    } else if (sectionName === "report") {
+        $("printArea").hidden = false;
     }
 }
 
+// تشغيل البرنامج عند فتح الصفحة
+loadLab();
+renderTests();
+renderPatients();
+updatePrint();
 showSection("patients");
-
-
 </script>
+
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.log("Service Worker:",e)})})}
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function (error) {
+            console.log("Service Worker:", error);
+        });
+    });
+}
 </script>
-</body></html>
+</body>
+</html>
