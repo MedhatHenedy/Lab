@@ -148,22 +148,46 @@ th{background:#eaf1f5}
 </div>
 </section>
 
+
 <section class="card" id="printArea">
+
+<!-- بيانات التاريخ ومواعيد العمل -->
+<div class="no-print report-settings">
+    <div class="grid">
+        <div>
+            <label>التاريخ</label>
+            <input type="date" id="reportDate">
+        </div>
+        <div>
+            <label>مواعيد العمل</label>
+            <input type="text" id="workingHours" placeholder="مثال: من 9 صباحًا إلى 10 مساءً">
+        </div>
+        <div>
+            <label>عدد الأنابيب</label>
+            <input type="number" id="tubeCount" min="0" placeholder="عدد الأنابيب">
+        </div>
+    </div>
+</div>
+
+<!-- رأس الكشف -->
 <div id="printHeader">
     <h2 id="printedLabName">اسم المعمل</h2>
     <div id="printedLabCode">كود المعمل: —</div>
     <div id="printedLabPhone">التليفون: —</div>
+    <div>التاريخ: <span id="printedDate">—</span></div>
+    <div>مواعيد العمل: <span id="printedHours">—</span></div>
 </div>
 
+<!-- جدول المرضى -->
 <div class="table-wrap">
 <table>
     <thead>
         <tr>
-            <th style="width:2%">الفهرس</th>
-            <th style="width:28%">اسم المريض</th>
+            <th style="width:5%">الفهرس</th>
+            <th style="width:25%">اسم المريض</th>
             <th style="width:5%">النوع والسن</th>
-            <th style="width:60%">التحاليل المطلوبة</th>
-            <th style="width:5%">الحساب</th>
+            <th style="width:55%">التحاليل المطلوبة</th>
+            <th style="width:10%">الحساب</th>
         </tr>
     </thead>
     <tbody id="printPatients">
@@ -171,11 +195,22 @@ th{background:#eaf1f5}
     </tbody>
 </table>
 </div>
-<p class="total" id="grandTotal">إجمالي الحساب: 0 جنيه</p>
-<div class="no-print">
-    <button type="button" class="success" onclick="window.print()">طباعة الكشف / حفظ PDF</button>
+
+<!-- الحساب النهائي -->
+<div class="total">
+    <p>عدد الأنابيب: <span id="printedTubeCount">0</span></p>
+    <p>إجمالي الحساب: <span id="grandTotal">0 جنيه</span></p>
+    <p>المبلغ بالحروف: <span id="grandTotalWords">صفر جنيه فقط لا غير</span></p>
 </div>
+
+<div class="no-print">
+    <button type="button" class="success" onclick="window.print()">
+        طباعة الكشف / حفظ PDF
+    </button>
+</div>
+
 </section>
+    
 </main>
 
 <script>
