@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #9eabb8;padding
 <section id="patientsListSection" class="card no-print"><h2>المرضى المسجلون</h2><div id="patientsList" class="hint">لا يوجد مرضى حتى الآن.</div>
 <div class="actions"><button class="success" onclick="updatePrint()">تحديث المعاينة</button><button class="danger" onclick="clearPatients()">مسح كل المرضى</button></div></section>
 
-<section class="card" id="report"><div id="printHeader"><h2 id="printedLabName">اسم المعمل</h2>
+<section class="card" id="printArea"><div id="printHeader"><h2 id="printedLabName">اسم المعمل</h2>
 <div id="printedLabCode">كود المعمل: —</div><div id="printedLabPhone">التليفون: —</div></div>
 <h3 style="text-align:center">كشف تحويل تحاليل</h3><div class="table-wrap"><table><thead><tr>
 <th style="width:5%">الفهرس</th><th style="width:25%">اسم المريض</th><th style="width:12%">النوع والسن</th><th style="width:43%">التحاليل المطلوبة</th><th style="width:15%">الحساب</th>
@@ -116,7 +116,7 @@ function showSection(sectionName) {
 
 showSection("patients");
 
-</script>
+
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.log("Service Worker:",e)})})}
