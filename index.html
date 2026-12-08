@@ -80,8 +80,27 @@ let patients=JSON.parse(localStorage.getItem("labPatients")||"[]");
 function saveData(){localStorage.setItem("labTests",JSON.stringify(tests));localStorage.setItem("labPatients",JSON.stringify(patients))}
 function saveLab(){let lab={name:labName.value,code:labCode.value,phone:labPhone.value};localStorage.setItem("labInfo",JSON.stringify(lab));updatePrint();alert("تم حفظ بيانات المعمل")}
 function loadLab(){let x=JSON.parse(localStorage.getItem("labInfo")||"{}");labName.value=x.name||"";labCode.value=x.code||"";labPhone.value=x.phone||""}
-function addTest(){let name=testName.value.trim(),price=Number(testPrice.value);if(!name||testPrice.value===""||price<0){alert("اكتب اسم التحليل وسعرًا صحيحًا");return}tests.push({name,price});saveData();testName.value="";testPrice.value="";renderTests()}
-function renderTests() {
+
+function addTest(){
+    let name=testName.value.trim();
+    let price=Number(testPrice.value);
+
+    if(!name || testPrice.value==="" || price<0){
+        alert("اكتب اسم التحليل وسعرًا صحيحًا");
+        return;
+    }
+
+    tests.push({name,price});
+    saveData();
+
+    testName.value="";
+    testPrice.value="";
+
+    renderTests();
+
+    alert("تم تنفيذ الإضافة وتحديث القائمة");
+}
+    function renderTests() {
     let testsListElement = document.getElementById("testsList");
     let patientTestsElement = document.getElementById("patientTests");
 
