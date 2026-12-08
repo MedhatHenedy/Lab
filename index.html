@@ -504,9 +504,8 @@ $("printedTubeCount").textContent = $("tubeCount").value || "0";
         grandTotal += total;
 
         const testNames = patient.tests
-            .map(test => test.name + " (" + test.price + ")")
-            .join("، ");
-
+    .map(test => test.name)
+    .join("، ");
         const notes = patient.showNotes && patient.notes
             ? '<span class="notes">ملاحظات: ' + safe(patient.notes) + "</span>"
             : "";
