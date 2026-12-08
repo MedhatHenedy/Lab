@@ -121,7 +121,7 @@ th{background:#eaf1f5}
     <div><label for="patientGender">النوع</label>
         <select id="patientGender">
             <option value="">اختر النوع</option>
-            <option value="M">"M</option>
+            <option value="M">M</option>
             <option value="F">F</option>
         </select>
     </div>
@@ -452,10 +452,13 @@ function safe(value) {
 function updatePrint() {
     const lab = JSON.parse(localStorage.getItem("labInfo") || "{}");
 
-    $("printedLabName").textContent = lab.name || "اسم المعمل";
-    $("printedLabCode").textContent = "كود المعمل: " + (lab.code || "—");
-    $("printedLabPhone").textContent = "التليفون: " + (lab.phone || "—");
+$("printedLabName").textContent = lab.name || "اسم المعمل";
+$("printedLabCode").textContent = "كود المعمل: " + (lab.code || "—");
+$("printedLabPhone").textContent = "التليفون: " + (lab.phone || "—");
 
+$("printedDate").textContent = $("reportDate").value || "—";
+$("printedHours").textContent = $("workingHours").value || "—";
+$("printedTubeCount").textContent = $("tubeCount").value || "0";
     const tbody = $("printPatients");
     tbody.innerHTML = "";
 
