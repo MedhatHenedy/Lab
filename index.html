@@ -85,19 +85,19 @@ function renderTests(){testsList.innerHTML="";patientTests.innerHTML="";tests.fo
 let label=document.createElement("label");label.className="option";let c=document.createElement("input");c.type="checkbox";c.value=i;label.append(c,document.createTextNode(t.name+" ("+t.price+" جنيه)"));patientTests.appendChild(label)});if(!tests.length)patientTests.textContent="أضف التحاليل أولاً"}
 
 function filterPatientTests() {
+    let search = document.getElementById("testSearch").value.trim().toLowerCase();
 
-    let search = document.getElementById("testSearch").value.toLowerCase();console.log("كلمة البحث:", search);console.log("عدد التحاليل:", document.querySelectorAll("#patientTests .option").length);
-
-    let options = document.querySelectorAll("#patientTests .option");
+    let options = document.querySelectorAll("#patientTests label.option");
 
     options.forEach(option => {
-
         let name = option.textContent.toLowerCase();
 
-        option.hidden = !name.includes(search);
-
+        if (name.includes(search)) {
+            option.style.display = "inline-flex";
+        } else {
+            option.style.display = "none";
+        }
     });
-
     }
     
     function addPatient(){let name=patientName.value.trim(),gender=patientGender.value,age=patientAge.value.trim(),notes=patientNotes.value.trim(),show=showNotes.checked,chosen=[...document.querySelectorAll("#patientTests input:checked")];
