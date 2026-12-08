@@ -81,9 +81,46 @@ function saveData(){localStorage.setItem("labTests",JSON.stringify(tests));local
 function saveLab(){let lab={name:labName.value,code:labCode.value,phone:labPhone.value};localStorage.setItem("labInfo",JSON.stringify(lab));updatePrint();alert("تم حفظ بيانات المعمل")}
 function loadLab(){let x=JSON.parse(localStorage.getItem("labInfo")||"{}");labName.value=x.name||"";labCode.value=x.code||"";labPhone.value=x.phone||""}
 function addTest(){let name=testName.value.trim(),price=Number(testPrice.value);if(!name||testPrice.value===""||price<0){alert("اكتب اسم التحليل وسعرًا صحيحًا");return}tests.push({name,price});saveData();testName.value="";testPrice.value="";renderTests()}
-function renderTests(){testsList.innerHTML="";patientTests.innerHTML="";tests.forEach((t,i)=>{let p=document.createElement("p");p.textContent=t.name+" — "+t.price+" جنيه ";let b=document.createElement("button");b.textContent="حذف";b.className="danger";b.onclick=()=>{tests.splice(i,1);saveData();renderTests()};p.appendChild(b);testsList.appendChild(p);
-let label=document.createElement("label");label.className="option";let c=document.createElement("input");c.type="checkbox";c.value=i;label.append(c,document.createTextNode(t.name+" ("+t.price+" جنيه)"));patientTests.appendChild(label)});if(!tests.length)patientTests.textContent="أضف التحاليل أولاً"}
+function renderTests() {
+    let testsListElement = document.getElementById("testsList");
+    let patientTestsElement = document.getElementById("patientTests");
 
+    testsListElement.innerHTML = "";
+    patientTestsElement.innerHTML = "";
+
+    tests.forEach((t, i) => {
+        let p = document.createElement("p");
+        p.textContent = t.name + " — " + t.price + " جنيه ";
+
+        let b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "حذف";
+        b.className = "danger";
+
+        b.onclick = () => {
+            tests.splice(i, 1);
+            saveData();
+            renderTests();
+        };
+
+        p.appendChild(b);
+        testsListElement.appendChild(p);
+
+        let label = document.createElement("label");
+        label.className = "option";
+
+        let c = document.createElement("input");
+        c.type = "checkbox";
+        c.value = i;
+
+        label.append(c, document.createTextNode(t.name + " (" + t.price + " جنيه)"));
+        patientTestsElement.appendChild(label);
+    });
+
+    if (!tests.length) {
+        patientTestsElement.textContent = "أضف التحاليل أولاً";
+    }
+    }
 function filterPatientTests() {
     let search = document.getElementById("testSearch").value.trim().toLowerCase();
 
