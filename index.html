@@ -100,7 +100,13 @@ function addTest(){
 
     alert("تم تنفيذ الإضافة وتحديث القائمة");
 }
-    function renderTests() {
+    function renderTests() alert(
+  "عدد التحاليل المحفوظة: " + tests.length +
+  "\nعدد التحاليل في قائمة الإدارة: " +
+  document.getElementById("testsList").children.length +
+  "\nعدد التحاليل في قائمة المرضى: " +
+  document.getElementById("patientTests").children.length
+); {
     let testsListElement = document.getElementById("testsList");
     let patientTestsElement = document.getElementById("patientTests");
 
