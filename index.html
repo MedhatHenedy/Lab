@@ -86,7 +86,7 @@ let label=document.createElement("label");label.className="option";let c=documen
 
 function filterPatientTests() {
 
-    let search = document.getElementById("testSearch").value.toLowerCase();
+    let search = document.getElementById("testSearch").value.toLowerCase();console.log("كلمة البحث:", search);console.log("عدد التحاليل:", document.querySelectorAll("#patientTests .option").length);
 
     let options = document.querySelectorAll("#patientTests .option");
 
