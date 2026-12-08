@@ -35,8 +35,42 @@ th,td{border:1px solid #9eabb8;padding:8px;text-align:center}
 th{background:#eaf1f5}
 .table-wrap{overflow-x:auto}
 #printHeader{text-align:center;margin-bottom:14px}
-.notes{display:block;font-size:12px;margin-top:4px;white-space:pre-wrap}
+..notes{display:block;font-size:12px;margin-top:4px;white-space:pre-wrap}
 .total{font-size:20px;font-weight:bold;text-align:left;margin-top:15px}
+
+/* تنظيم قائمة التحاليل */
+#testsList{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    margin-top:18px;
+}
+
+.test-row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 110px 76px;
+    align-items:center;
+    gap:18px;
+    padding:9px 12px;
+    border-bottom:1px solid #e2e8ee;
+}
+
+.test-name{
+    font-weight:bold;
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+.test-price{
+    text-align:center;
+    white-space:nowrap;
+}
+
+.test-row button{
+    margin:0;
+    width:76px;
+}
+
 [hidden]{display:none!important}
 @media print{
  body{padding:0;background:white}
@@ -201,6 +235,7 @@ function addTest() {
 }
 
 // عرض التحاليل في إدارة التحاليل وتسجيل المرضى
+
 function renderTests() {
     const testsListElement = $("testsList");
     const patientTestsElement = $("patientTests");
@@ -209,9 +244,21 @@ function renderTests() {
     patientTestsElement.innerHTML = "";
 
     tests.forEach((test, index) => {
-        const item = document.createElement("p");
-        item.textContent = test.name + " — " + test.price + " جنيه ";
+        // صف التحليل
+        const item = document.createElement("div");
+        item.className = "test-row";
 
+        // اسم التحليل
+        const testName = document.createElement("div");
+        testName.className = "test-name";
+        testName.textContent = test.name;
+
+        // السعر
+        const testPrice = document.createElement("div");
+        testPrice.className = "test-price";
+        testPrice.textContent = test.price + " جنيه";
+
+        // زر الحذف
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.textContent = "حذف";
@@ -224,9 +271,10 @@ function renderTests() {
             renderTests();
         };
 
-        item.appendChild(deleteButton);
+        item.append(testName, testPrice, deleteButton);
         testsListElement.appendChild(item);
 
+        // قائمة اختيار التحاليل للمريض (كما كانت)
         const label = document.createElement("label");
         label.className = "option";
 
@@ -249,16 +297,6 @@ function renderTests() {
     filterPatientTests();
 }
 
-// البحث في التحاليل
-function filterPatientTests() {
-    const search = $("testSearch").value.trim().toLowerCase();
-    const options = document.querySelectorAll("#patientTests label.option");
-
-    options.forEach(option => {
-        const name = option.textContent.toLowerCase();
-        option.style.display = name.includes(search) ? "inline-flex" : "none";
-    });
-}
 
 // إضافة مريض إلى الكشف
 function addPatient() {
