@@ -428,10 +428,10 @@ function renderPatients() {
     patients.forEach((patient, index) => {
         const card = document.createElement("div");
         card.className = "patient";
+const testNames = patient.tests.map(test => test.name).join("، ");
 
-        const testNames = patient.tests.map(test => test.name).join("، ");
-        const total = patient.tests.reduce((sum, test) => sum + test.price, 0);
-
+const total = patient.tests.reduce((sum, test) => sum + Number(test.price), 0);
+        
         const info = document.createElement("div");
         info.textContent =
             (index + 1) + "- " + patient.name +
