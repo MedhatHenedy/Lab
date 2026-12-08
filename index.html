@@ -24,20 +24,28 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #9eabb8;padding
 <body>
 <main class="container">
 <h1>برنامج تحويل التحاليل الطبية</h1><p class="subtitle">تسجيل المرضى وتجهيز كشف التحويل للطباعة</p>
+<nav class="main-menu">
+    <button onclick="showSection('lab')">بيانات المعمل</button>
 
-<section class="card no-print">
+    <button onclick="showSection('tests')">إدارة التحاليل</button>
+
+    <button onclick="showSection('patients')">تسجيل المرضى</button>
+
+    <button onclick="showSection('report')">كشف التحويل</button>
+</nav>
+<section id="lab" class="card no-print">
 <h2>1- بيانات المعمل</h2><div class="grid">
 <div><label>اسم المعمل</label><input id="labName" placeholder="اسم المعمل"></div>
 <div><label>كود المعمل</label><input id="labCode" placeholder="كود المعمل"></div>
 <div><label>رقم التليفون</label><input id="labPhone" placeholder="رقم التليفون"></div></div>
 <button onclick="saveLab()">حفظ بيانات المعمل</button></section>
-
-<section class="card no-print"><h2>2- قائمة التحاليل والأسعار</h2><div class="grid">
+  
+<section id="tests" class="card no-print">><h2>2- قائمة التحاليل والأسعار</h2><div class="grid">
 <div><label>اسم التحليل</label><input id="testName" placeholder="مثال CBC"></div>
 <div><label>السعر</label><input id="testPrice" type="number" min="0" placeholder="السعر"></div></div>
 <button onclick="addTest()">إضافة التحليل</button><div id="testsList"></div></section>
 
-<section class="card no-print"><h2>3- تسجيل مريض</h2><div class="grid">
+<section id="patients" class="card no-print"><h2>3- تسجيل مريض</h2><div class="grid">
 <div><label>اسم المريض</label><input id="patientName"></div>
 <div><label>النوع</label><select id="patientGender"><option value="">اختر النوع</option><option>ذكر</option><option>أنثى</option></select></div>
 <div><label>السن</label><input id="patientAge" placeholder="السن"></div></div>
