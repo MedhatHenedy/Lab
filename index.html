@@ -36,15 +36,55 @@ th{background:#eaf1f5}
 .table-wrap{overflow-x:auto}
 #printHeader{text-align:center;margin-bottom:14px}
 .notes{display:block;font-size:12px;margin-top:4px;white-space:pre-wrap}
+#testsList{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.test-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 76px;align-items:center;gap:18px;padding:9px 12px;border-bottom:1px solid #e2e8ee}
+.test-name{font-weight:bold;text-align:right;overflow-wrap:anywhere}
+.test-price{text-align:center;white-space:nowrap;color:#334155}
+.test-row button{margin:0;width:76px}
+.report-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.report-meta label,.delivery-fields label{font-size:13px}
+.report-meta input,.delivery-fields input{margin-top:4px}
+.paper-title{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #222;padding:5px 0 10px;margin-bottom:10px}
+.paper-title .arabic-lab{font-weight:bold;text-align:right}
+.paper-title .english-title{font-size:25px;font-weight:bold;text-align:center;direction:ltr}
+.paper-lab-box{border:2px solid #222;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.paper-lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.paper-lab-grid div{padding:3px}
+.paper-table th{color:#8d4c4c;background:#f5f1ef;font-weight:bold}
+.paper-table td{height:42px}
+.paper-footer{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:2px solid #222;padding:10px;margin-top:0}
+.paper-delivery{border:2px solid #222;border-top:0;padding:12px}
+.delivery-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.print-value{display:inline-block;min-width:65px;border-bottom:1px dotted #333;padding:2px 5px}
+@media(max-width:600px){
+ .test-row{grid-template-columns:minmax(0,1fr) 90px 68px;gap:8px;padding:8px 4px}
+ .test-row button{width:68px;padding:8px 5px}
+ .report-meta{grid-template-columns:1fr 1fr}
+ .paper-lab-grid{grid-template-columns:1fr 1fr}
+ .delivery-fields{grid-template-columns:1fr 1fr}
+}
 .total{font-size:20px;font-weight:bold;text-align:left;margin-top:15px}
 [hidden]{display:none!important}
 @media print{
- body{padding:0;background:white}
+ @page{size:A4 portrait;margin:9mm}
+ body{padding:0;background:white;color:#111;font-family:Tahoma,Arial}
  body *{visibility:hidden}
  #printArea,#printArea *{visibility:visible}
- #printArea{position:absolute;top:0;right:0;width:100%;padding:5mm}
+ #printArea{position:absolute;top:0;right:0;width:100%;padding:0;margin:0;border:0;box-shadow:none;border-radius:0}
  .no-print{display:none!important}
- th,td{font-size:12px;padding:6px}
+ .paper-title{border-bottom:2px solid #111}
+ .paper-lab-box,.paper-footer,.paper-delivery{border-color:#111}
+ .paper-table{width:100%;border-collapse:collapse;table-layout:fixed}
+ .paper-table th,.paper-table td{border:1.5px solid #111;font-size:11px;padding:6px 4px;vertical-align:middle;overflow-wrap:anywhere}
+ .paper-table th{background:#f2eeee!important;color:#7b4141!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .paper-table td{height:35px}
+ .paper-footer{font-size:12px}
+ .paper-delivery{font-size:12px}
+ .paper-lab-grid{font-size:11px}
+ .paper-title .english-title{font-size:22px}
+ .paper-title .arabic-lab{font-size:12px}
+ .paper-table tr{break-inside:avoid;page-break-inside:avoid}
+ #printArea{break-inside:auto}
 }
 </style>
 </head>
@@ -115,21 +155,50 @@ th{background:#eaf1f5}
 </section>
 
 <section class="card" id="printArea">
-<div id="printHeader">
-    <h2 id="printedLabName">اسم المعمل</h2>
-    <div id="printedLabCode">كود المعمل: —</div>
-    <div id="printedLabPhone">التليفون: —</div>
+<div class="no-print">
+    <h2>بيانات كشف التحويل والتسليم</h2>
+    <div class="report-meta">
+        <div><label for="delegateName">اسم المندوب</label><input id="delegateName" placeholder="اسم المندوب"></div>
+        <div><label for="requestDate">التاريخ</label><input id="requestDate" type="date"></div>
+        <div><label for="requestTime">الوقت</label><input id="requestTime" type="time"></div>
+        <div><label for="requestTemp">درجة الحرارة</label><input id="requestTemp" placeholder="درجة الحرارة"></div>
+        <div><label for="tubeCount">عدد الأنابيب</label><input id="tubeCount" type="number" min="0" placeholder="عدد الأنابيب"></div>
+        <div><label for="receivedTemp">درجة الحرارة عند الاستلام</label><input id="receivedTemp" placeholder="درجة الحرارة"></div>
+        <div><label for="receiverName">اسم المستلم</label><input id="receiverName" placeholder="اسم المستلم"></div>
+        <div><label for="receiveDate">تاريخ الاستلام</label><input id="receiveDate" type="date"></div>
+        <div><label for="receiveTime">وقت الاستلام</label><input id="receiveTime" type="time"></div>
+    </div>
+    <button type="button" class="success" onclick="saveReportMeta()">حفظ بيانات الكشف</button>
 </div>
-<h3 style="text-align:center">كشف تحويل تحاليل</h3>
+
+<div class="paper-title">
+    <div class="arabic-lab">معمل التحاليل الطبية<br><span id="paperLabName">اسم المعمل</span></div>
+    <div class="english-title">Lab to Lab Request</div>
+    <div style="text-align:left;font-size:12px">Quality Units</div>
+</div>
+
+<div class="paper-lab-box">
+    <div class="paper-lab-grid">
+        <div><strong>كود المعمل:</strong> <span id="printedLabCode">—</span></div>
+        <div><strong>الاسم:</strong> <span id="paperLabName2">—</span></div>
+        <div><strong>التليفون:</strong> <span id="printedLabPhone">—</span></div>
+        <div><strong>اسم المندوب:</strong> <span id="printedDelegate">—</span></div>
+        <div><strong>التاريخ:</strong> <span id="printedDate">—</span></div>
+        <div><strong>الوقت:</strong> <span id="printedTime">—</span></div>
+        <div><strong>درجة الحرارة:</strong> <span id="printedTemp">—</span></div>
+    </div>
+</div>
+
+<h3 style="text-align:center;margin:8px 0">بيانات المرضى والتحاليل المطلوبة</h3>
 <div class="table-wrap">
-<table>
+<table class="paper-table">
     <thead>
         <tr>
-            <th style="width:5%">الفهرس</th>
-            <th style="width:25%">اسم المريض</th>
-            <th style="width:12%">النوع والسن</th>
-            <th style="width:43%">التحاليل المطلوبة</th>
-            <th style="width:15%">الحساب</th>
+            <th style="width:6%">مسلسل</th>
+            <th style="width:27%">اسم المريض</th>
+            <th style="width:13%">السن / النوع</th>
+            <th style="width:39%">التحاليل المطلوبة</th>
+            <th style="width:15%">السعر</th>
         </tr>
     </thead>
     <tbody id="printPatients">
@@ -137,8 +206,26 @@ th{background:#eaf1f5}
     </tbody>
 </table>
 </div>
-<p class="total" id="grandTotal">إجمالي الحساب: 0 جنيه</p>
+
+<div class="paper-footer">
+    <div><strong>عدد الأنابيب:</strong> <span class="print-value" id="printedTubeCount">—</span></div>
+    <div><strong>إجمالي المبلغ المدفوع:</strong> <span class="print-value" id="grandTotal">0 جنيه</span></div>
+</div>
+
+<div class="paper-delivery">
+    <div style="font-weight:bold;margin-bottom:10px">تسليم العينات</div>
+    <p><strong>درجة الحرارة عند الاستلام:</strong> <span class="print-value" id="printedReceivedTemp">—</span></p>
+    <div class="delivery-fields">
+        <div><strong>اسم المستلم</strong><br><span class="print-value" id="printedReceiver">—</span></div>
+        <div><strong>تاريخ الاستلام</strong><br><span class="print-value" id="printedReceiveDate">—</span></div>
+        <div><strong>وقت الاستلام</strong><br><span class="print-value" id="printedReceiveTime">—</span></div>
+        <div><strong>إمضاء المندوب</strong><br><span class="print-value"> </span></div>
+    </div>
+    <p style="margin-top:18px;font-size:12px">يرجى الالتزام بالتعليمات الخاصة بنقل العينات وظروف النقل المناسبة لكل عينة.</p>
+</div>
+
 <div class="no-print">
+    <button type="button" class="success" onclick="updatePrint()">تحديث المعاينة</button>
     <button type="button" class="success" onclick="window.print()">طباعة الكشف / حفظ PDF</button>
 </div>
 </section>
@@ -209,8 +296,16 @@ function renderTests() {
     patientTestsElement.innerHTML = "";
 
     tests.forEach((test, index) => {
-        const item = document.createElement("p");
-        item.textContent = test.name + " — " + test.price + " جنيه ";
+        const item = document.createElement("div");
+        item.className = "test-row";
+
+        const testName = document.createElement("div");
+        testName.className = "test-name";
+        testName.textContent = test.name;
+
+        const testPrice = document.createElement("div");
+        testPrice.className = "test-price";
+        testPrice.textContent = test.price + " جنيه";
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
@@ -224,7 +319,7 @@ function renderTests() {
             renderTests();
         };
 
-        item.appendChild(deleteButton);
+        item.append(testName, testPrice, deleteButton);
         testsListElement.appendChild(item);
 
         const label = document.createElement("label");
@@ -379,9 +474,22 @@ function safe(value) {
 function updatePrint() {
     const lab = JSON.parse(localStorage.getItem("labInfo") || "{}");
 
-    $("printedLabName").textContent = lab.name || "اسم المعمل";
-    $("printedLabCode").textContent = "كود المعمل: " + (lab.code || "—");
-    $("printedLabPhone").textContent = "التليفون: " + (lab.phone || "—");
+    $("paperLabName").textContent = lab.name || "اسم المعمل";
+    $("paperLabName2").textContent = lab.name || "—";
+    $("printedLabCode").textContent = lab.code || "—";
+    $("printedLabPhone").textContent = lab.phone || "—";
+
+    const meta = JSON.parse(localStorage.getItem("labReportMeta") || "{}");
+    const setText = (id, value) => { if ($(id)) $(id).textContent = value || "—"; };
+    setText("printedDelegate", meta.delegateName);
+    setText("printedDate", meta.requestDate);
+    setText("printedTime", meta.requestTime);
+    setText("printedTemp", meta.requestTemp);
+    setText("printedTubeCount", meta.tubeCount);
+    setText("printedReceivedTemp", meta.receivedTemp);
+    setText("printedReceiver", meta.receiverName);
+    setText("printedReceiveDate", meta.receiveDate);
+    setText("printedReceiveTime", meta.receiveTime);
 
     const tbody = $("printPatients");
     tbody.innerHTML = "";
@@ -415,7 +523,7 @@ function updatePrint() {
         tbody.appendChild(row);
     });
 
-    $("grandTotal").textContent = "إجمالي الحساب: " + grandTotal.toFixed(2) + " جنيه";
+    $("grandTotal").textContent = grandTotal.toFixed(2) + " جنيه";
 }
 
 // التنقل بين الأقسام
@@ -440,6 +548,7 @@ function showSection(sectionName) {
 
 // تشغيل البرنامج عند فتح الصفحة
 loadLab();
+loadReportMeta();
 renderTests();
 renderPatients();
 updatePrint();
