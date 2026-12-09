@@ -82,6 +82,8 @@ th{background:#eaf1f5}
     html, body {
         width: 210mm !important;
         height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
@@ -102,7 +104,7 @@ th{background:#eaf1f5}
 
     /* تثبيت مساحة A5 عند أعلى ورقة A4 لمنع ظهورها في منتصف الصفحة */
     #printArea {
-        position: fixed !important;
+        position: absolute !important;
         top: 0 !important;
         right: 0 !important;
         left: auto !important;
@@ -196,16 +198,16 @@ th{background:#eaf1f5}
     #printArea .table-wrap {
         position: absolute !important;
         top: 60mm !important;
-        right: 4mm !important;
+        right: 0mm !important;
         left: auto !important;
-        width: 140mm !important;
+        width: 165.2mm !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: visible !important;
     }
 
     #printArea table {
-        width: 140mm !important;
+        width: 165.2mm !important;
         table-layout: fixed !important;
         border-collapse: collapse !important;
         margin: 0 !important;
@@ -370,11 +372,11 @@ th{background:#eaf1f5}
 <table>
     <thead>
         <tr>
-            <th style="width:2%">الفهرس</th>
-            <th style="width:25%">اسم المريض</th>
-            <th style="width:8%">النوع والسن</th>
-            <th style="width:55%">التحاليل المطلوبة</th>
-            <th style="width:10%">الحساب</th>
+            <th style="width:1.69%"></th>
+            <th style="width:21.19%">اسم المريض</th>
+            <th style="width:13.56%">النوع والسن</th>
+            <th style="width:55.08%">التحاليل المطلوبة</th>
+            <th style="width:8.48%">الحساب</th>
         </tr>
     </thead>
     <tbody id="printPatients">
