@@ -73,77 +73,94 @@ th{background:#eaf1f5}
 
 [hidden]{display:none!important}
 @media print {
+    @page { size: 160mm 225mm; margin: 0; }
 
-    @page {
-        size: A4 portrait;
-        margin: 0;
+    html, body {
+        width: 160mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
     }
 
-    body {
-        padding: 0;
-        margin: 0;
-        background: white;
-    }
-
-    body * {
-        visibility: hidden;
-    }
-
-    #printArea,
-    #printArea * {
-        visibility: visible;
-    }
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
 
     #printArea {
+        position: relative !important;
+        top: 0 !important;
+        right: auto !important;
+        width: 160mm !important;
+        height: 225mm !important;
+        min-height: 225mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    .no-print { display: none !important; }
+
+    /* كود المعمل: 3.5 سم من أعلى و4 سم من اليمين */
+    #printHeader { margin: 0 !important; padding: 0 !important; text-align: right; }
+    #printedLabCode, #printedLabName, #printedLabPhone {
         position: absolute;
-        top: 0;
-        right: 0;
-
-        width: 148mm;
-        height: 210mm;
-
-        box-sizing: border-box;
-        padding: 7mm;
-
-        overflow: hidden;
-        border: 1px solid #999;
-        background: white;
+        right: 40mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: Tahoma, Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1;
+        white-space: nowrap;
+        text-align: right;
     }
+    #printedLabCode { top: 35mm; }
+    #printedLabName { top: 40mm; }
+    #printedLabPhone { top: 45mm; }
 
-    .no-print {
-        display: none !important;
+    /* الجدول يبدأ عند 6 سم، بهامش 1 سم من اليمين واليسار */
+    #printArea .table-wrap {
+        position: absolute;
+        top: 60mm;
+        right: 10mm;
+        width: 140mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
     }
-
-    #printHeader {
+    #printArea table {
+        width: 140mm !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        margin: 0 !important;
+    }
+    #printArea thead { display: none !important; }
+    #printArea th, #printArea td {
+        border: 0.2mm solid #000 !important;
+        padding: 1mm !important;
+        font-family: Tahoma, Arial, sans-serif;
+        font-size: 9pt !important;
+        line-height: 1.2;
         text-align: center;
-        margin-bottom: 8px;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
     }
+    #printArea tbody tr { break-inside: avoid; page-break-inside: avoid; }
 
-    #printHeader h2 {
-        font-size: 18px;
-        margin: 0 0 5px;
+    /* إظهار الرقم فقط دون عبارة إجمالي الحساب */
+    #printArea .total {
+        position: absolute;
+        top: 165mm;
+        right: 125mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 11pt !important;
+        text-align: right;
+        white-space: nowrap;
     }
-
-    #printHeader div {
-        font-size: 11px;
-        margin: 3px 0;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-    th, td {
-        font-size: 10px;
-        padding: 4px 3px;
-        border: 1px solid #000;
-    }
-
-    .total {
-        font-size: 11px;
-        margin-top: 8px;
-    }
+    #printArea .total p { display: none !important; }
 }
 </style>
 </head>
@@ -239,23 +256,28 @@ th{background:#eaf1f5}
 
 <!-- رأس الكشف -->
 <div id="printHeader">
-    <h2 id="printedLabName">اسم المعمل</h2>
-    <div id="printedLabCode">كود المعمل: —</div>
-    <div id="printedLabPhone">التليفون: —</div>
-    <div>التاريخ: <span id="printedDate">—</span></div>
-    <div>مواعيد العمل: <span id="printedHours">—</span></div>
+    <div id="printedLabCode"></div>
+    <div id="printedLabName"></div>
+    <div id="printedLabPhone"></div>
 </div>
 
 <!-- جدول المرضى -->
 <div class="table-wrap">
 <table>
+    <colgroup>
+        <col style="width:10mm">
+        <col style="width:50mm">
+        <col style="width:15mm">
+        <col style="width:50mm">
+        <col style="width:15mm">
+    </colgroup>
     <thead>
         <tr>
-            <th style="width:2%">الفهرس</th>
-            <th style="width:25%">اسم المريض</th>
-            <th style="width:8%">النوع والسن</th>
-            <th style="width:55%">التحاليل المطلوبة</th>
-            <th style="width:10%">الحساب</th>
+            <th>المسلسل</th>
+            <th>اسم المريض</th>
+            <th>السن والنوع</th>
+            <th>التحليل</th>
+            <th>السعر</th>
         </tr>
     </thead>
     <tbody id="printPatients">
@@ -333,6 +355,9 @@ if (catalogAddedCount > 0) {
     localStorage.setItem("labTests", JSON.stringify(tests));
 }
 let patients = JSON.parse(localStorage.getItem("labPatients") || "[]");
+
+// يحتفظ بالتحاليل المختارة حتى عند تغيير نص البحث
+const selectedTestIndexes = new Set();
 
 // حفظ بيانات البرنامج
 function saveData() {
@@ -442,7 +467,6 @@ function renderTests() {
 function filterPatientTests() {
     const searchText = $("testSearch").value.trim().toLowerCase();
     const patientTestsElement = $("patientTests");
-
     patientTestsElement.innerHTML = "";
 
     const filteredTests = tests
@@ -464,15 +488,19 @@ function filterPatientTests() {
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.value = test.originalIndex;
+        checkbox.checked = selectedTestIndexes.has(test.originalIndex);
+        checkbox.addEventListener("change", () => {
+            if (checkbox.checked) selectedTestIndexes.add(test.originalIndex);
+            else selectedTestIndexes.delete(test.originalIndex);
+        });
 
         label.append(
             checkbox,
             document.createTextNode((test.code ? test.code + " - " : "") + test.name + " (" + displayTestPrice(test) + ")")
         );
-
         patientTestsElement.appendChild(label);
     });
-    }
+}
 
 // إضافة مريض إلى الكشف
 function addPatient() {
@@ -482,7 +510,7 @@ function addPatient() {
     const notes = $("patientNotes").value.trim();
     const show = $("showNotes").checked;
 
-    const chosen = [...document.querySelectorAll("#patientTests input:checked")];
+    const chosen = [...selectedTestIndexes];
 
     if (!name || !gender || !age) {
         alert("أدخل اسم المريض والنوع والسن");
@@ -494,10 +522,10 @@ function addPatient() {
         return;
     }
 
-    const selected = chosen.map(checkbox => {
-        const test = tests[Number(checkbox.value)];
+    const selected = chosen.map(testIndex => {
+        const test = tests[testIndex];
         return { name: test.name, price: test.price, priceLabel: test.priceLabel || "", code: test.code || "" };
-    });
+    }).filter(Boolean);
 
     patients.push({
         name,
@@ -516,6 +544,7 @@ function addPatient() {
     $("patientNotes").value = "";
     $("showNotes").checked = false;
 
+    selectedTestIndexes.clear();
     document.querySelectorAll("#patientTests input").forEach(checkbox => {
         checkbox.checked = false;
     });
@@ -593,13 +622,9 @@ function safe(value) {
 function updatePrint() {
     const lab = JSON.parse(localStorage.getItem("labInfo") || "{}");
 
-$("printedLabName").textContent = lab.name || "اسم المعمل";
-$("printedLabCode").textContent = "كود المعمل: " + (lab.code || "—");
-$("printedLabPhone").textContent = "التليفون: " + (lab.phone || "—");
-
-$("printedDate").textContent = $("reportDate").value || "—";
-$("printedHours").textContent = $("workingHours").value || "—";
-$("printedTubeCount").textContent = $("tubeCount").value || "0";
+$("printedLabName").textContent = lab.name || "";
+$("printedLabCode").textContent = lab.code || "";
+$("printedLabPhone").textContent = lab.phone || "";
     const tbody = $("printPatients");
     tbody.innerHTML = "";
 
@@ -631,7 +656,7 @@ $("printedTubeCount").textContent = $("tubeCount").value || "0";
         tbody.appendChild(row);
     });
 
-    $("grandTotal").textContent = "إجمالي الحساب: " + grandTotal.toFixed(2) + " جنيه";
+    $("grandTotal").textContent = grandTotal.toFixed(2) + " جنيه";
 }
 
 // التنقل بين الأقسام
