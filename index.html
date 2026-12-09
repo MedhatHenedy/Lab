@@ -508,6 +508,12 @@ function filterPatientTests() {
     const searchText = $("testSearch").value.trim().toLowerCase();
     const patientTestsElement = $("patientTests");
 
+    // الاحتفاظ بالتحاليل المختارة حتى لو تغيّرت نتيجة البحث
+    const selectedIndexes = new Set(
+        [...patientTestsElement.querySelectorAll("input:checked")]
+            .map(checkbox => checkbox.value)
+    );
+
     patientTestsElement.innerHTML = "";
 
     const filteredTests = tests
@@ -529,6 +535,7 @@ function filterPatientTests() {
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.value = test.originalIndex;
+        checkbox.checked = selectedIndexes.has(String(test.originalIndex));
 
         label.append(
             checkbox,
