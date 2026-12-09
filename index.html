@@ -73,94 +73,184 @@ th{background:#eaf1f5}
 
 [hidden]{display:none!important}
 @media print {
-    @page { size: 160mm 225mm; margin: 0; }
+    /* الورقة الفعلية A4، ومحتوى الكشف بمقاس A5 في أعلاها */
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
 
     html, body {
-        width: 160mm !important;
+        width: 210mm !important;
+        height: 297mm !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
     }
 
-    body * { visibility: hidden; }
-    #printArea, #printArea * { visibility: visible; }
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 
+    body * {
+        visibility: hidden !important;
+    }
+
+    #printArea, #printArea * {
+        visibility: visible !important;
+    }
+
+    /* تثبيت مساحة A5 عند أعلى ورقة A4 لمنع ظهورها في منتصف الصفحة */
     #printArea {
-        position: relative !important;
+        position: fixed !important;
         top: 0 !important;
-        right: auto !important;
-        width: 160mm !important;
-        height: 225mm !important;
-        min-height: 225mm !important;
+        right: 0 !important;
+        left: auto !important;
+        width: 148mm !important;
+        height: 210mm !important;
+        min-height: 210mm !important;
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        overflow: visible !important;
+        overflow: hidden !important;
         background: #fff !important;
+        box-sizing: border-box !important;
     }
 
-    .no-print { display: none !important; }
+    .no-print {
+        display: none !important;
+    }
 
-    /* كود المعمل: 3.5 سم من أعلى و4 سم من اليمين */
-    #printHeader { margin: 0 !important; padding: 0 !important; text-align: right; }
-    #printedLabCode, #printedLabName, #printedLabPhone {
-        position: absolute;
-        right: 40mm;
+    /* معلومات الكشف أعلى المساحة */
+    #printHeader {
+        position: static !important;
         margin: 0 !important;
         padding: 0 !important;
-        font-family: Tahoma, Arial, sans-serif;
-        font-size: 11pt;
-        line-height: 1;
-        white-space: nowrap;
-        text-align: right;
+        text-align: right !important;
+        font-family: Tahoma, Arial, sans-serif !important;
+        font-size: 12pt !important;
+        line-height: 1.35 !important;
     }
-    #printedLabCode { top: 35mm; }
-    #printedLabName { top: 40mm; }
-    #printedLabPhone { top: 45mm; }
 
-    /* الجدول يبدأ عند 6 سم، بهامش 1 سم من اليمين واليسار */
+    #printHeader h2 {
+        position: absolute !important;
+        top: 40mm !important;
+        right: 40mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 15pt !important;
+        font-weight: bold !important;
+        white-space: nowrap !important;
+    }
+
+    #printedLabCode {
+        position: absolute !important;
+        top: 35mm !important;
+        right: 40mm !important;
+        margin: 0 !important;
+        font-size: 13pt !important;
+        font-weight: bold !important;
+        white-space: nowrap !important;
+    }
+
+    #printedLabPhone {
+        position: absolute !important;
+        top: 45mm !important;
+        right: 40mm !important;
+        margin: 0 !important;
+        font-size: 13pt !important;
+        white-space: nowrap !important;
+    }
+
+    #printedDateLine {
+        position: absolute !important;
+        top: 8mm !important;
+        right: 8mm !important;
+        margin: 0 !important;
+        font-size: 12pt !important;
+        white-space: nowrap !important;
+    }
+
+    #printedHoursLine {
+        position: absolute !important;
+        top: 15mm !important;
+        right: 8mm !important;
+        margin: 0 !important;
+        font-size: 11pt !important;
+        white-space: nowrap !important;
+    }
+
+    #printedTubeLine {
+        position: absolute !important;
+        top: 22mm !important;
+        right: 8mm !important;
+        margin: 0 !important;
+        font-size: 12pt !important;
+        font-weight: bold !important;
+        white-space: nowrap !important;
+    }
+
+    /* جدول البيانات يبدأ من 6 سم من أعلى مساحة A5 */
     #printArea .table-wrap {
-        position: absolute;
-        top: 60mm;
-        right: 10mm;
-        width: 140mm;
+        position: absolute !important;
+        top: 60mm !important;
+        right: 4mm !important;
+        left: auto !important;
+        width: 140mm !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: visible !important;
     }
+
     #printArea table {
         width: 140mm !important;
         table-layout: fixed !important;
         border-collapse: collapse !important;
         margin: 0 !important;
     }
-    #printArea thead { display: none !important; }
-    #printArea th, #printArea td {
-        border: 0.2mm solid #000 !important;
-        padding: 1mm !important;
-        font-family: Tahoma, Arial, sans-serif;
-        font-size: 9pt !important;
-        line-height: 1.2;
-        text-align: center;
-        vertical-align: middle;
-        overflow-wrap: anywhere;
-    }
-    #printArea tbody tr { break-inside: avoid; page-break-inside: avoid; }
 
-    /* إظهار الرقم فقط دون عبارة إجمالي الحساب */
+    #printArea th, #printArea td {
+        border: 0.25mm solid #000 !important;
+        padding: 1.5mm 1mm !important;
+        font-family: Tahoma, Arial, sans-serif !important;
+        font-size: 11pt !important;
+        line-height: 1.25 !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #printArea th {
+        font-size: 11.5pt !important;
+        font-weight: bold !important;
+    }
+
+    #printArea tbody tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    #printArea .notes {
+        font-size: 10pt !important;
+    }
+
     #printArea .total {
-        position: absolute;
-        top: 165mm;
-        right: 125mm;
+        position: absolute !important;
+        top: 165mm !important;
+        right: 12.5mm !important;
         margin: 0 !important;
         padding: 0 !important;
-        font-size: 11pt !important;
-        text-align: right;
-        white-space: nowrap;
+        font-size: 13pt !important;
+        font-weight: bold !important;
+        text-align: right !important;
+        white-space: nowrap !important;
     }
-    #printArea .total p { display: none !important; }
+
+    #printArea .total p {
+        margin: 0 !important;
+    }
 }
 </style>
 </head>
@@ -256,28 +346,24 @@ th{background:#eaf1f5}
 
 <!-- رأس الكشف -->
 <div id="printHeader">
-    <div id="printedLabCode"></div>
-    <div id="printedLabName"></div>
-    <div id="printedLabPhone"></div>
+    <h2 id="printedLabName">اسم المعمل</h2>
+    <div id="printedLabCode">كود المعمل: —</div>
+    <div id="printedLabPhone">التليفون: —</div>
+    <div id="printedDateLine">التاريخ: <span id="printedDate">—</span></div>
+    <div id="printedHoursLine">مواعيد العمل: <span id="printedHours">—</span></div>
+    <div id="printedTubeLine">عدد الأنابيب: <span id="printedTubeCount">0</span></div>
 </div>
 
 <!-- جدول المرضى -->
 <div class="table-wrap">
 <table>
-    <colgroup>
-        <col style="width:10mm">
-        <col style="width:50mm">
-        <col style="width:15mm">
-        <col style="width:50mm">
-        <col style="width:15mm">
-    </colgroup>
     <thead>
         <tr>
-            <th>المسلسل</th>
-            <th>اسم المريض</th>
-            <th>السن والنوع</th>
-            <th>التحليل</th>
-            <th>السعر</th>
+            <th style="width:2%">الفهرس</th>
+            <th style="width:25%">اسم المريض</th>
+            <th style="width:8%">النوع والسن</th>
+            <th style="width:55%">التحاليل المطلوبة</th>
+            <th style="width:10%">الحساب</th>
         </tr>
     </thead>
     <tbody id="printPatients">
@@ -288,7 +374,6 @@ th{background:#eaf1f5}
 
 <!-- الحساب النهائي -->
 <div class="total">
-    <p style="text-align: right;" >عدد الأنابيب: <span id="printedTubeCount">  . </span></p>
     <p style="text-align: right;" > : <span id="grandTotal">0 جنيه</span></p>
     <p style="text-align: right;">المبلغ بالحروف: <span id="grandTotalWords">   ----------------------------</span></p>
 </div>
@@ -356,7 +441,7 @@ if (catalogAddedCount > 0) {
 }
 let patients = JSON.parse(localStorage.getItem("labPatients") || "[]");
 
-// يحتفظ بالتحاليل المختارة حتى عند تغيير نص البحث
+// يحتفظ بالاختيارات أثناء تغيير البحث وإعادة عرض النتائج
 const selectedTestIndexes = new Set();
 
 // حفظ بيانات البرنامج
@@ -524,7 +609,7 @@ function addPatient() {
 
     const selected = chosen.map(testIndex => {
         const test = tests[testIndex];
-        return { name: test.name, price: test.price, priceLabel: test.priceLabel || "", code: test.code || "" };
+        return test ? { name: test.name, price: test.price, priceLabel: test.priceLabel || "", code: test.code || "" } : null;
     }).filter(Boolean);
 
     patients.push({
@@ -622,9 +707,13 @@ function safe(value) {
 function updatePrint() {
     const lab = JSON.parse(localStorage.getItem("labInfo") || "{}");
 
-$("printedLabName").textContent = lab.name || "";
-$("printedLabCode").textContent = lab.code || "";
-$("printedLabPhone").textContent = lab.phone || "";
+$("printedLabName").textContent = lab.name || "اسم المعمل";
+$("printedLabCode").textContent = "كود المعمل: " + (lab.code || "—");
+$("printedLabPhone").textContent = "التليفون: " + (lab.phone || "—");
+
+$("printedDate").textContent = $("reportDate").value || "—";
+$("printedHours").textContent = $("workingHours").value || "—";
+$("printedTubeCount").textContent = $("tubeCount").value || "0";
     const tbody = $("printPatients");
     tbody.innerHTML = "";
 
@@ -656,7 +745,7 @@ $("printedLabPhone").textContent = lab.phone || "";
         tbody.appendChild(row);
     });
 
-    $("grandTotal").textContent = grandTotal.toFixed(2) + " جنيه";
+    $("grandTotal").textContent = "إجمالي الحساب: " + grandTotal.toFixed(2) + " جنيه";
 }
 
 // التنقل بين الأقسام
