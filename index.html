@@ -663,10 +663,6 @@ function updatePrint() {
     $("printedLabCode").textContent = lab.code || "";
     $("printedLabPhone").textContent = lab.phone || "";
 
-    $("printedDate").textContent = $("reportDate").value || "";
-    $("printedHours").textContent = $("workingHours").value || "";
-    $("printedTubeCount").textContent = $("tubeCount").value || "0";
-
     const tbody = $("printPatients");
     tbody.innerHTML = "";
 
