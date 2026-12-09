@@ -250,15 +250,16 @@ th{background:#eaf1f5}
     }
 
     #printArea .total {
-        position: absolute !important;
-        top: 165mm !important;
-        right: 12.5mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        font-size: 13pt !important;
-        font-weight: bold !important;
-        text-align: right !important;
-        white-space: nowrap !important;
+    position: absolute !important;
+    top: 165mm !important;
+    right: 12.5mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13pt !important;
+    font-weight: bold !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+}
     }
 
     #printArea .total p {
@@ -383,13 +384,23 @@ th{background:#eaf1f5}
         <tr><td colspan="5">لا يوجد مرضى</td></tr>
     </tbody>
 </table>
-</div>
+    </table>
 
 <!-- الحساب النهائي -->
 <div class="total">
-    <p style="text-align: right;" > : <span id="grandTotal">0 جنيه</span></p>
-    <p style="text-align: right;">المبلغ بالحروف: <span id="grandTotalWords">   ----------------------------</span></p>
+    <p style="text-align: right;">
+        إجمالي الحساب: <span id="grandTotal">0 جنيه</span>
+    </p>
+    <p style="text-align: right;">
+        المبلغ بالحروف:
+        <span id="grandTotalWords">----------------------------</span>
+    </p>
 </div>
+
+
+</div>
+
+
 
 <div class="no-print">
     <button type="button" class="success" onclick="window.print()">
